@@ -61,6 +61,17 @@ body.homepage {
 .homepage .hero-identity { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 16px; }
 .homepage .hero-identity-location { font-size: 12px; line-height: 16px; color: var(--color-text-muted); }
 .homepage .hero-identity-tag { border-radius: 8px; padding: 4px 8px; font-size: 12px; line-height: 16px; background: var(--color-bg); }
+/* Recent projects share the publication list's compact image-and-text rhythm. */
+.homepage .recent-project { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 28px; align-items: center; }
+.homepage .recent-project-image { display: block; overflow: hidden; border: 1px solid var(--color-border); border-radius: 8px; }
+.homepage .recent-project-image img { display: block; width: 100%; height: auto; }
+.homepage .recent-project-meta { margin: 0 0 8px; color: var(--color-text-muted); font-size: 12px; line-height: 20px; }
+.homepage .recent-project-meta span { margin: 0 4px; }
+.homepage .recent-project-title { margin: 0 0 8px; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.homepage .recent-project-title a { color: var(--color-text); text-decoration: none; }
+.homepage .recent-project-title a:hover { color: var(--color-accent); }
+.homepage .recent-project-description { margin: 0 0 12px; color: var(--color-text-secondary); font-size: 14px; line-height: 22px; }
+.homepage .recent-project-link { display: inline-flex; align-items: center; gap: 8px; color: var(--color-accent); font-size: 14px; line-height: 20px; font-weight: 500; }
 .homepage .research-tag { font-size: 14px; line-height: 20px; border-radius: 8px; padding: 8px 12px; box-shadow: none; }
 .homepage .research-tag:hover { transform: none; }
 .homepage .services-row { flex-wrap: wrap; gap: 12px; }
@@ -103,6 +114,8 @@ body.homepage {
     .homepage .pub-thumb { width: 208px; }
 }
 @media (max-width: 767.98px) {
+    .homepage .recent-project { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .homepage .recent-project-image { max-width: 480px; }
     .homepage .hero-card .card-body { padding: 24px !important; }
     .homepage .display-name { font-size: 36px; line-height: 40px; }
     .homepage .name-cn { font-size: 20px; line-height: 28px; margin-left: 8px; }
