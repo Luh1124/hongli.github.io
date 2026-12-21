@@ -19,6 +19,7 @@ from urllib.request import Request, urlopen
 
 SCHOLAR_ID = "5FBYzP8AAAAJ"
 OUTPUT = pathlib.Path("assets/data/scholar.json")
+HOMEPAGE = pathlib.Path("index.html")
 PROFILE_URL = f"https://scholar.google.com/citations?user={SCHOLAR_ID}&hl=en"
 HEADERS = {
     "User-Agent": (
@@ -74,6 +75,17 @@ def main() -> int:
         print(f"Failed to fetch Google Scholar profile: {exc}", file=sys.stderr)
         return 1
 
+    # Keep the visible fallback in sync for file:// previews and blocked fetches.
+    # Work with bytes so the homepage's existing line endings are preserved.
+    homepage = HOMEPAGE.read_bytes()
+    pattern = rb'(<span data-scholar-citations>)[\d,]+(</span>)'
+    homepage, count = re.subn(
+        pattern, lambda match: match.group(1) + f"{citations:,}".encode() + match.group(2), homepage
+    )
+    if count != 2:
+        print(f"Expected two homepage citation fallbacks, found {count}.", file=sys.stderr)
+        return 1
+
     data = {
         "citations": citations,
         "hIndex": h_index,
@@ -81,6 +93,7 @@ def main() -> int:
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(data, indent=2) + "\n")
+    HOMEPAGE.write_bytes(homepage)
     print(f"Updated {OUTPUT}: {data}")
     return 0
 
